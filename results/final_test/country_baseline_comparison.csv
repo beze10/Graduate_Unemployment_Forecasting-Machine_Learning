@@ -1,0 +1,7 @@
+Model,Countries_evaluated,Countries_beating_baseline_MAE,Countries_beating_baseline_RMSE
+MLP — One-year,26,13,17
+MLP — Three-year,26,15,15
+Ridge — One-year,26,13,17
+Ridge — Three-year,26,10,10
+TabPFN — One-year,26,15,17
+TabPFN — Three-year,26,15,16

@@ -1,0 +1,4 @@
+Model,MAE,RMSE,Beats_baseline_MAE,Beats_baseline_RMSE
+Previous-year baseline,0.34358974358974353,0.4466398767320037,False,False
+Ridge — one-year input,0.33296133513027043,0.4298283135639444,True,True
+Ridge — three-year inputs,0.5318213169896042,0.6219230663949807,False,False

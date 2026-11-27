@@ -1,0 +1,589 @@
+{
+  "recorded_at_utc": "2026-11-27T21:05:13.712736+00:00",
+  "environment": {
+    "location": "Local VS Code notebook",
+    "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "operating_system": "macOS-15.8.1-x86_64-i386-64bit-Mach-O",
+    "machine_architecture": "x86_64",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "data": {
+    "source": "Eurostat",
+    "dataset_code": "lfsa_urgaed",
+    "population": "Tertiary-educated adults aged 25–64, both sexes",
+    "countries": [
+      "Austria",
+      "Belgium",
+      "Bulgaria",
+      "Croatia",
+      "Cyprus",
+      "Czechia",
+      "Denmark",
+      "Estonia",
+      "Finland",
+      "France",
+      "Germany",
+      "Greece",
+      "Hungary",
+      "Ireland",
+      "Italy",
+      "Latvia",
+      "Lithuania",
+      "Luxembourg",
+      "Netherlands",
+      "Poland",
+      "Portugal",
+      "Romania",
+      "Slovakia",
+      "Slovenia",
+      "Spain",
+      "Sweden"
+    ],
+    "historical_years": [
+      2005,
+      2025
+    ],
+    "target_column": "UnemploymentRate",
+    "input_settings": {
+      "One-year": [
+        "Lag1"
+      ],
+      "Three-year": [
+        "Lag1",
+        "Lag2",
+        "Lag3"
+      ]
+    }
+  },
+  "evaluation": {
+    "training_target_years": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "validation_target_years": [
+      2020,
+      2021,
+      2022
+    ],
+    "test_target_years": [
+      2023,
+      2024,
+      2025
+    ],
+    "training_rows": 312,
+    "validation_rows": 78,
+    "test_rows": 78,
+    "selection_metric": "Validation MAE",
+    "reported_metrics": [
+      "MAE",
+      "RMSE"
+    ],
+    "error_units": "Percentage points",
+    "refitted_on_validation": false,
+    "forecast_protocol": "One-year-ahead predictions using observed historical rates; model parameters remain fixed during testing.",
+    "baseline": "Prediction equals Lag1",
+    "seed_reporting": "Mean and sample standard deviation of seed scores"
+  },
+  "selected_models": {
+    "ridge_one_year": [
+      {
+        "step": "scaler",
+        "class": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "step": "ridge",
+        "class": "Ridge",
+        "parameters": {
+          "alpha": 0.01,
+          "copy_X": true,
+          "fit_intercept": true,
+          "max_iter": null,
+          "positive": false,
+          "random_state": null,
+          "solver": "auto",
+          "tol": 0.0001
+        }
+      }
+    ],
+    "ridge_three_year": [
+      {
+        "step": "scaler",
+        "class": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "step": "ridge",
+        "class": "Ridge",
+        "parameters": {
+          "alpha": 100.0,
+          "copy_X": true,
+          "fit_intercept": true,
+          "max_iter": null,
+          "positive": false,
+          "random_state": null,
+          "solver": "auto",
+          "tol": 0.0001
+        }
+      }
+    ],
+    "mlp_one_year": {
+      "0": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 0.001,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 0,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "1": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 0.001,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 1,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "2": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 0.001,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 2,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "3": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 0.001,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 3,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "4": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 0.001,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 4,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ]
+    },
+    "mlp_three_year": {
+      "0": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 0,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "1": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 1,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "2": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 2,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "3": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 3,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ],
+      "4": [
+        {
+          "step": "scaler",
+          "class": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          }
+        },
+        {
+          "step": "mlp",
+          "class": "MLPRegressor",
+          "parameters": {
+            "activation": "relu",
+            "alpha": 1.0,
+            "batch_size": "auto",
+            "beta_1": 0.9,
+            "beta_2": 0.999,
+            "early_stopping": false,
+            "epsilon": 1e-08,
+            "hidden_layer_sizes": [
+              4
+            ],
+            "learning_rate": "constant",
+            "learning_rate_init": 0.001,
+            "loss": "squared_error",
+            "max_fun": 25000,
+            "max_iter": 2000,
+            "momentum": 0.9,
+            "n_iter_no_change": 10,
+            "nesterovs_momentum": true,
+            "power_t": 0.5,
+            "random_state": 4,
+            "shuffle": true,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "validation_fraction": 0.1,
+            "verbose": false,
+            "warm_start": false
+          }
+        }
+      ]
+    }
+  }
+}

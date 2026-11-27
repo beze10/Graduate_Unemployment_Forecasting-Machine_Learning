@@ -1,0 +1,15 @@
+Model,Quality_group,Runs,Observations_per_run,MAE,RMSE,Baseline_MAE,Baseline_RMSE,Beats_baseline_MAE,Beats_baseline_RMSE
+MLP — One-year,Flag in target or three-year history,5,57,0.366268729633378,0.468873144304062,0.3701754385964911,0.4810441858830951,True,True
+MLP — One-year,No recorded flags in target or three-year history,5,21,0.2625905016956668,0.32200285184888083,0.27142857142857146,0.33594217189442427,True,True
+MLP — Three-year,Flag in target or three-year history,5,57,0.34598518804492706,0.45720930208940447,0.3701754385964911,0.4810441858830951,True,True
+MLP — Three-year,No recorded flags in target or three-year history,5,21,0.22746091181739475,0.3029862805234468,0.27142857142857146,0.33594217189442427,True,True
+Previous-year baseline,Flag in target or three-year history,1,57,0.3701754385964911,0.4810441858830951,0.3701754385964911,0.4810441858830951,False,False
+Previous-year baseline,No recorded flags in target or three-year history,1,21,0.27142857142857146,0.33594217189442427,0.27142857142857146,0.33594217189442427,False,False
+Ridge — One-year,Flag in target or three-year history,1,57,0.35803319147770757,0.46345033229503324,0.3701754385964911,0.4810441858830951,True,True
+Ridge — One-year,No recorded flags in target or three-year history,1,21,0.2649091536157984,0.3212973384996432,0.27142857142857146,0.33594217189442427,True,True
+Ridge — Three-year,Flag in target or three-year history,1,57,0.5616987320956882,0.6497013073759134,0.3701754385964911,0.4810441858830951,False,False
+Ridge — Three-year,No recorded flags in target or three-year history,1,21,0.45072547598737617,0.5393609745475365,0.27142857142857146,0.33594217189442427,False,False
+TabPFN — One-year,Flag in target or three-year history,5,57,0.3611393599329892,0.4649270548156014,0.3701754385964911,0.4810441858830951,True,True
+TabPFN — One-year,No recorded flags in target or three-year history,5,21,0.2537670116818789,0.32518266490963665,0.27142857142857146,0.33594217189442427,True,True
+TabPFN — Three-year,Flag in target or three-year history,5,57,0.32706620848347434,0.4410678274163253,0.3701754385964911,0.4810441858830951,True,True
+TabPFN — Three-year,No recorded flags in target or three-year history,5,21,0.21216651681913587,0.27319808359556397,0.27142857142857146,0.33594217189442427,True,True
